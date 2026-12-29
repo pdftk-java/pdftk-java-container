@@ -62,7 +62,7 @@ RUN set -x && \
     i=$((${i:-1} + 1)); \
   done && \
   IFS="${OIFS}" && \
-  sed -e "s|^\(security\.provider\.next\)|security.provider.${i}=org.bouncycastle.jce.provider.BouncyCastleProvider|" -i ${jsf}.bc && \
+  sed -e "s|^\(security\.provider\.next\)|security.provider.${i}=org.bouncycastle.jce.provider.BouncyCastleProvider|" -i "${jsf}.bc" && \
   ! diff -u "${jsf}" "${jsf}.bc" && \
   mv -f "${jsf}.bc" "${jsf}" && \
   wget "https://archive.apache.org/dist/commons/lang/source/commons-lang3-${COMMONSLANG3}-src.tar.gz" && \
@@ -72,7 +72,7 @@ RUN set -x && \
   install -D -p -m 0644 "target/commons-lang3-${COMMONSLANG3}.jar" /usr/share/java/commons-lang3.jar && \
   cd .. && \
   rm -rf "commons-lang3-${COMMONSLANG3}"* /usr/share/java/maven* && \
-  if [ -z "${GIT}" -a -z "${COMMIT}" ]; then \
+  if [ -z "${GIT}" ] && [ -z "${COMMIT}" ]; then \
     wget "https://gitlab.com/pdftk-java/pdftk/-/archive/v${VERSION}/pdftk-v${VERSION}.tar.gz" && \
     tar xfz "pdftk-v${VERSION}.tar.gz" && \
     cd "pdftk-v${VERSION}/"; \
